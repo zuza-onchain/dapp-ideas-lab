@@ -1,14 +1,22 @@
 import type { Metadata } from "next";
 
-const baseUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL
-  ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-  : `http://localhost:${process.env.PORT || 3000}`;
+/**
+ * Base URL used by Next.js to generate absolute OpenGraph/Twitter URLs.
+ * Prefer an explicitly configured site URL, then Vercel-provided env vars,
+ * and finally fall back to localhost for local dev.
+ */
+const baseUrl =
+  process.env.NEXT_PUBLIC_SITE_URL ||
+  process.env.SITE_URL ||
+  (process.env.VERCEL_PROJECT_PRODUCTION_URL ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}` : undefined) ||
+  (process.env.VERCEL_URL ? `https://${process.env.VERCEL_URL}` : undefined) ||
+  `http://localhost:${process.env.PORT || 3000}`;
 const titleTemplate = "%s | Zuza Labs";
 
 export const getMetadata = ({
   title,
   description,
-  imageRelativePath = "/thumbnail.jpg",
+  imageRelativePath = "/previewofapp.png",
 }: {
   title: string;
   description: string;
@@ -24,6 +32,9 @@ export const getMetadata = ({
     },
     description: description,
     openGraph: {
+      type: "website",
+      siteName: "Zuza Labs",
+      url: baseUrl,
       title: {
         default: title,
         template: titleTemplate,
@@ -32,10 +43,14 @@ export const getMetadata = ({
       images: [
         {
           url: imageUrl,
+          width: 1109,
+          height: 526,
+          alt: title,
         },
       ],
     },
     twitter: {
+      card: "summary_large_image",
       title: {
         default: title,
         template: titleTemplate,

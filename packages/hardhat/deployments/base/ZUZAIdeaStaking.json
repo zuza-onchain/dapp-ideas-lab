@@ -1,0 +1,875 @@
+{
+  "address": "0x886b669d60F7A72F2E694F4Bc9b61F8F25b525A5",
+  "abi": [
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "tokenAddress",
+          "type": "address"
+        },
+        {
+          "internalType": "uint256",
+          "name": "baseStakeAmount",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "stakeStepAmount",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "nonpayable",
+      "type": "constructor"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "target",
+          "type": "address"
+        }
+      ],
+      "name": "AddressEmptyCode",
+      "type": "error"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "account",
+          "type": "address"
+        }
+      ],
+      "name": "AddressInsufficientBalance",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "FailedInnerCall",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "InvalidProposalId",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "InvalidStakeAmount",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "InvalidStakeConfig",
+      "type": "error"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "string",
+          "name": "field",
+          "type": "string"
+        }
+      ],
+      "name": "InvalidTextLength",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "InvalidTokenAddress",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "ProposalAlreadyCompleted",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "ReentrancyGuardReentrantCall",
+      "type": "error"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "address",
+          "name": "token",
+          "type": "address"
+        }
+      ],
+      "name": "SafeERC20FailedOperation",
+      "type": "error"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "string",
+          "name": "field",
+          "type": "string"
+        }
+      ],
+      "name": "TextCannotBeBlank",
+      "type": "error"
+    },
+    {
+      "inputs": [],
+      "name": "UnauthorizedAdmin",
+      "type": "error"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "uint256",
+          "name": "proposalId",
+          "type": "uint256"
+        },
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "completedBy",
+          "type": "address"
+        },
+        {
+          "indexed": false,
+          "internalType": "string",
+          "name": "githubUrl",
+          "type": "string"
+        },
+        {
+          "indexed": false,
+          "internalType": "string",
+          "name": "domainUrl",
+          "type": "string"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint64",
+          "name": "completedAt",
+          "type": "uint64"
+        }
+      ],
+      "name": "ProposalCompleted",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "uint256",
+          "name": "proposalId",
+          "type": "uint256"
+        },
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "staker",
+          "type": "address"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "burnAmount",
+          "type": "uint256"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "newTotalStake",
+          "type": "uint256"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "backerCount",
+          "type": "uint256"
+        }
+      ],
+      "name": "ProposalStakeAdded",
+      "type": "event"
+    },
+    {
+      "anonymous": false,
+      "inputs": [
+        {
+          "indexed": true,
+          "internalType": "uint256",
+          "name": "proposalId",
+          "type": "uint256"
+        },
+        {
+          "indexed": true,
+          "internalType": "address",
+          "name": "proposer",
+          "type": "address"
+        },
+        {
+          "indexed": false,
+          "internalType": "uint256",
+          "name": "burnAmount",
+          "type": "uint256"
+        },
+        {
+          "indexed": false,
+          "internalType": "string",
+          "name": "title",
+          "type": "string"
+        },
+        {
+          "indexed": false,
+          "internalType": "string",
+          "name": "description",
+          "type": "string"
+        }
+      ],
+      "name": "ProposalSubmitted",
+      "type": "event"
+    },
+    {
+      "inputs": [],
+      "name": "ADMIN_WALLET",
+      "outputs": [
+        {
+          "internalType": "address",
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "BURN_ADDRESS",
+      "outputs": [
+        {
+          "internalType": "address",
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "MAX_DESCRIPTION_CHARS",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "MAX_LINK_CHARS",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "MAX_TITLE_CHARS",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "MIN_DESCRIPTION_CHARS",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "MIN_LINK_CHARS",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "MIN_TITLE_CHARS",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "baseProposalStake",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "completedCount",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "getAllProposals",
+      "outputs": [
+        {
+          "components": [
+            {
+              "internalType": "uint256",
+              "name": "id",
+              "type": "uint256"
+            },
+            {
+              "internalType": "address",
+              "name": "proposer",
+              "type": "address"
+            },
+            {
+              "internalType": "string",
+              "name": "title",
+              "type": "string"
+            },
+            {
+              "internalType": "string",
+              "name": "description",
+              "type": "string"
+            },
+            {
+              "internalType": "uint256",
+              "name": "totalStake",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "backerCount",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint64",
+              "name": "createdAt",
+              "type": "uint64"
+            },
+            {
+              "internalType": "bool",
+              "name": "isCompleted",
+              "type": "bool"
+            },
+            {
+              "internalType": "uint64",
+              "name": "completedAt",
+              "type": "uint64"
+            },
+            {
+              "internalType": "string",
+              "name": "githubUrl",
+              "type": "string"
+            },
+            {
+              "internalType": "string",
+              "name": "domainUrl",
+              "type": "string"
+            }
+          ],
+          "internalType": "struct ZUZAIdeaStaking.Proposal[]",
+          "name": "proposals",
+          "type": "tuple[]"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "proposalId",
+          "type": "uint256"
+        }
+      ],
+      "name": "getProposal",
+      "outputs": [
+        {
+          "components": [
+            {
+              "internalType": "uint256",
+              "name": "id",
+              "type": "uint256"
+            },
+            {
+              "internalType": "address",
+              "name": "proposer",
+              "type": "address"
+            },
+            {
+              "internalType": "string",
+              "name": "title",
+              "type": "string"
+            },
+            {
+              "internalType": "string",
+              "name": "description",
+              "type": "string"
+            },
+            {
+              "internalType": "uint256",
+              "name": "totalStake",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint256",
+              "name": "backerCount",
+              "type": "uint256"
+            },
+            {
+              "internalType": "uint64",
+              "name": "createdAt",
+              "type": "uint64"
+            },
+            {
+              "internalType": "bool",
+              "name": "isCompleted",
+              "type": "bool"
+            },
+            {
+              "internalType": "uint64",
+              "name": "completedAt",
+              "type": "uint64"
+            },
+            {
+              "internalType": "string",
+              "name": "githubUrl",
+              "type": "string"
+            },
+            {
+              "internalType": "string",
+              "name": "domainUrl",
+              "type": "string"
+            }
+          ],
+          "internalType": "struct ZUZAIdeaStaking.Proposal",
+          "name": "",
+          "type": "tuple"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "proposalCount",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "proposalStakeStep",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "requiredStakeForNextProposal",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "proposalId",
+          "type": "uint256"
+        },
+        {
+          "internalType": "uint256",
+          "name": "amount",
+          "type": "uint256"
+        }
+      ],
+      "name": "stakeOnProposal",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "uint256",
+          "name": "proposalId",
+          "type": "uint256"
+        },
+        {
+          "internalType": "string",
+          "name": "githubUrl",
+          "type": "string"
+        },
+        {
+          "internalType": "string",
+          "name": "domainUrl",
+          "type": "string"
+        }
+      ],
+      "name": "submitProjectLinks",
+      "outputs": [],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [
+        {
+          "internalType": "string",
+          "name": "title",
+          "type": "string"
+        },
+        {
+          "internalType": "string",
+          "name": "description",
+          "type": "string"
+        }
+      ],
+      "name": "submitProposal",
+      "outputs": [
+        {
+          "internalType": "uint256",
+          "name": "proposalId",
+          "type": "uint256"
+        }
+      ],
+      "stateMutability": "nonpayable",
+      "type": "function"
+    },
+    {
+      "inputs": [],
+      "name": "zuzaToken",
+      "outputs": [
+        {
+          "internalType": "contract IERC20",
+          "name": "",
+          "type": "address"
+        }
+      ],
+      "stateMutability": "view",
+      "type": "function"
+    }
+  ],
+  "transactionHash": "0xafc793e78ddc2cd65299cc46090dc6b14478b0dd61a2b30395259b5c49a7125b",
+  "receipt": {
+    "to": null,
+    "from": "0xe7941b658b1109EEcA2d99e86c9bA7B8578d08C1",
+    "contractAddress": "0x886b669d60F7A72F2E694F4Bc9b61F8F25b525A5",
+    "transactionIndex": 100,
+    "gasUsed": "1541776",
+    "logsBloom": "0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "blockHash": "0x0000000000000000000000000000000000000000000000000000000000000000",
+    "transactionHash": "0xafc793e78ddc2cd65299cc46090dc6b14478b0dd61a2b30395259b5c49a7125b",
+    "logs": [],
+    "blockNumber": 42112511,
+    "cumulativeGasUsed": "33899654",
+    "status": 1,
+    "byzantium": true
+  },
+  "args": [
+    "0xD378098b7fBC5db89f450fCC8363385022623B07",
+    "50000000000000000000000",
+    "5000000000000000000000"
+  ],
+  "numDeployments": 1,
+  "solcInputHash": "1ee103309c228da06028ef734ed926ef",
+  "metadata": "{\"compiler\":{\"version\":\"0.8.30+commit.73712a01\"},\"language\":\"Solidity\",\"output\":{\"abi\":[{\"inputs\":[{\"internalType\":\"address\",\"name\":\"tokenAddress\",\"type\":\"address\"},{\"internalType\":\"uint256\",\"name\":\"baseStakeAmount\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"stakeStepAmount\",\"type\":\"uint256\"}],\"stateMutability\":\"nonpayable\",\"type\":\"constructor\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"target\",\"type\":\"address\"}],\"name\":\"AddressEmptyCode\",\"type\":\"error\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"account\",\"type\":\"address\"}],\"name\":\"AddressInsufficientBalance\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"FailedInnerCall\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"InvalidProposalId\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"InvalidStakeAmount\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"InvalidStakeConfig\",\"type\":\"error\"},{\"inputs\":[{\"internalType\":\"string\",\"name\":\"field\",\"type\":\"string\"}],\"name\":\"InvalidTextLength\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"InvalidTokenAddress\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"ProposalAlreadyCompleted\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"ReentrancyGuardReentrantCall\",\"type\":\"error\"},{\"inputs\":[{\"internalType\":\"address\",\"name\":\"token\",\"type\":\"address\"}],\"name\":\"SafeERC20FailedOperation\",\"type\":\"error\"},{\"inputs\":[{\"internalType\":\"string\",\"name\":\"field\",\"type\":\"string\"}],\"name\":\"TextCannotBeBlank\",\"type\":\"error\"},{\"inputs\":[],\"name\":\"UnauthorizedAdmin\",\"type\":\"error\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":true,\"internalType\":\"uint256\",\"name\":\"proposalId\",\"type\":\"uint256\"},{\"indexed\":true,\"internalType\":\"address\",\"name\":\"completedBy\",\"type\":\"address\"},{\"indexed\":false,\"internalType\":\"string\",\"name\":\"githubUrl\",\"type\":\"string\"},{\"indexed\":false,\"internalType\":\"string\",\"name\":\"domainUrl\",\"type\":\"string\"},{\"indexed\":false,\"internalType\":\"uint64\",\"name\":\"completedAt\",\"type\":\"uint64\"}],\"name\":\"ProposalCompleted\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":true,\"internalType\":\"uint256\",\"name\":\"proposalId\",\"type\":\"uint256\"},{\"indexed\":true,\"internalType\":\"address\",\"name\":\"staker\",\"type\":\"address\"},{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"burnAmount\",\"type\":\"uint256\"},{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"newTotalStake\",\"type\":\"uint256\"},{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"backerCount\",\"type\":\"uint256\"}],\"name\":\"ProposalStakeAdded\",\"type\":\"event\"},{\"anonymous\":false,\"inputs\":[{\"indexed\":true,\"internalType\":\"uint256\",\"name\":\"proposalId\",\"type\":\"uint256\"},{\"indexed\":true,\"internalType\":\"address\",\"name\":\"proposer\",\"type\":\"address\"},{\"indexed\":false,\"internalType\":\"uint256\",\"name\":\"burnAmount\",\"type\":\"uint256\"},{\"indexed\":false,\"internalType\":\"string\",\"name\":\"title\",\"type\":\"string\"},{\"indexed\":false,\"internalType\":\"string\",\"name\":\"description\",\"type\":\"string\"}],\"name\":\"ProposalSubmitted\",\"type\":\"event\"},{\"inputs\":[],\"name\":\"ADMIN_WALLET\",\"outputs\":[{\"internalType\":\"address\",\"name\":\"\",\"type\":\"address\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"BURN_ADDRESS\",\"outputs\":[{\"internalType\":\"address\",\"name\":\"\",\"type\":\"address\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"MAX_DESCRIPTION_CHARS\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"MAX_LINK_CHARS\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"MAX_TITLE_CHARS\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"MIN_DESCRIPTION_CHARS\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"MIN_LINK_CHARS\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"MIN_TITLE_CHARS\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"baseProposalStake\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"completedCount\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"getAllProposals\",\"outputs\":[{\"components\":[{\"internalType\":\"uint256\",\"name\":\"id\",\"type\":\"uint256\"},{\"internalType\":\"address\",\"name\":\"proposer\",\"type\":\"address\"},{\"internalType\":\"string\",\"name\":\"title\",\"type\":\"string\"},{\"internalType\":\"string\",\"name\":\"description\",\"type\":\"string\"},{\"internalType\":\"uint256\",\"name\":\"totalStake\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"backerCount\",\"type\":\"uint256\"},{\"internalType\":\"uint64\",\"name\":\"createdAt\",\"type\":\"uint64\"},{\"internalType\":\"bool\",\"name\":\"isCompleted\",\"type\":\"bool\"},{\"internalType\":\"uint64\",\"name\":\"completedAt\",\"type\":\"uint64\"},{\"internalType\":\"string\",\"name\":\"githubUrl\",\"type\":\"string\"},{\"internalType\":\"string\",\"name\":\"domainUrl\",\"type\":\"string\"}],\"internalType\":\"struct ZUZAIdeaStaking.Proposal[]\",\"name\":\"proposals\",\"type\":\"tuple[]\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"uint256\",\"name\":\"proposalId\",\"type\":\"uint256\"}],\"name\":\"getProposal\",\"outputs\":[{\"components\":[{\"internalType\":\"uint256\",\"name\":\"id\",\"type\":\"uint256\"},{\"internalType\":\"address\",\"name\":\"proposer\",\"type\":\"address\"},{\"internalType\":\"string\",\"name\":\"title\",\"type\":\"string\"},{\"internalType\":\"string\",\"name\":\"description\",\"type\":\"string\"},{\"internalType\":\"uint256\",\"name\":\"totalStake\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"backerCount\",\"type\":\"uint256\"},{\"internalType\":\"uint64\",\"name\":\"createdAt\",\"type\":\"uint64\"},{\"internalType\":\"bool\",\"name\":\"isCompleted\",\"type\":\"bool\"},{\"internalType\":\"uint64\",\"name\":\"completedAt\",\"type\":\"uint64\"},{\"internalType\":\"string\",\"name\":\"githubUrl\",\"type\":\"string\"},{\"internalType\":\"string\",\"name\":\"domainUrl\",\"type\":\"string\"}],\"internalType\":\"struct ZUZAIdeaStaking.Proposal\",\"name\":\"\",\"type\":\"tuple\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"proposalCount\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"proposalStakeStep\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"requiredStakeForNextProposal\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"\",\"type\":\"uint256\"}],\"stateMutability\":\"view\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"uint256\",\"name\":\"proposalId\",\"type\":\"uint256\"},{\"internalType\":\"uint256\",\"name\":\"amount\",\"type\":\"uint256\"}],\"name\":\"stakeOnProposal\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"uint256\",\"name\":\"proposalId\",\"type\":\"uint256\"},{\"internalType\":\"string\",\"name\":\"githubUrl\",\"type\":\"string\"},{\"internalType\":\"string\",\"name\":\"domainUrl\",\"type\":\"string\"}],\"name\":\"submitProjectLinks\",\"outputs\":[],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[{\"internalType\":\"string\",\"name\":\"title\",\"type\":\"string\"},{\"internalType\":\"string\",\"name\":\"description\",\"type\":\"string\"}],\"name\":\"submitProposal\",\"outputs\":[{\"internalType\":\"uint256\",\"name\":\"proposalId\",\"type\":\"uint256\"}],\"stateMutability\":\"nonpayable\",\"type\":\"function\"},{\"inputs\":[],\"name\":\"zuzaToken\",\"outputs\":[{\"internalType\":\"contract IERC20\",\"name\":\"\",\"type\":\"address\"}],\"stateMutability\":\"view\",\"type\":\"function\"}],\"devdoc\":{\"errors\":{\"AddressEmptyCode(address)\":[{\"details\":\"There's no code at `target` (it is not a contract).\"}],\"AddressInsufficientBalance(address)\":[{\"details\":\"The ETH balance of the account is not enough to perform the operation.\"}],\"FailedInnerCall()\":[{\"details\":\"A call to an address target failed. The target may have reverted.\"}],\"ReentrancyGuardReentrantCall()\":[{\"details\":\"Unauthorized reentrant call.\"}],\"SafeERC20FailedOperation(address)\":[{\"details\":\"An operation with an ERC20 token failed.\"}]},\"kind\":\"dev\",\"methods\":{},\"version\":1},\"userdoc\":{\"kind\":\"user\",\"methods\":{},\"version\":1}},\"settings\":{\"compilationTarget\":{\"contracts/YourContract.sol\":\"ZUZAIdeaStaking\"},\"evmVersion\":\"paris\",\"libraries\":{},\"metadata\":{\"bytecodeHash\":\"ipfs\",\"useLiteralContent\":true},\"optimizer\":{\"enabled\":true,\"runs\":200},\"remappings\":[]},\"sources\":{\"@openzeppelin/contracts/token/ERC20/IERC20.sol\":{\"content\":\"// SPDX-License-Identifier: MIT\\n// OpenZeppelin Contracts (last updated v5.0.0) (token/ERC20/IERC20.sol)\\n\\npragma solidity ^0.8.20;\\n\\n/**\\n * @dev Interface of the ERC20 standard as defined in the EIP.\\n */\\ninterface IERC20 {\\n    /**\\n     * @dev Emitted when `value` tokens are moved from one account (`from`) to\\n     * another (`to`).\\n     *\\n     * Note that `value` may be zero.\\n     */\\n    event Transfer(address indexed from, address indexed to, uint256 value);\\n\\n    /**\\n     * @dev Emitted when the allowance of a `spender` for an `owner` is set by\\n     * a call to {approve}. `value` is the new allowance.\\n     */\\n    event Approval(address indexed owner, address indexed spender, uint256 value);\\n\\n    /**\\n     * @dev Returns the value of tokens in existence.\\n     */\\n    function totalSupply() external view returns (uint256);\\n\\n    /**\\n     * @dev Returns the value of tokens owned by `account`.\\n     */\\n    function balanceOf(address account) external view returns (uint256);\\n\\n    /**\\n     * @dev Moves a `value` amount of tokens from the caller's account to `to`.\\n     *\\n     * Returns a boolean value indicating whether the operation succeeded.\\n     *\\n     * Emits a {Transfer} event.\\n     */\\n    function transfer(address to, uint256 value) external returns (bool);\\n\\n    /**\\n     * @dev Returns the remaining number of tokens that `spender` will be\\n     * allowed to spend on behalf of `owner` through {transferFrom}. This is\\n     * zero by default.\\n     *\\n     * This value changes when {approve} or {transferFrom} are called.\\n     */\\n    function allowance(address owner, address spender) external view returns (uint256);\\n\\n    /**\\n     * @dev Sets a `value` amount of tokens as the allowance of `spender` over the\\n     * caller's tokens.\\n     *\\n     * Returns a boolean value indicating whether the operation succeeded.\\n     *\\n     * IMPORTANT: Beware that changing an allowance with this method brings the risk\\n     * that someone may use both the old and the new allowance by unfortunate\\n     * transaction ordering. One possible solution to mitigate this race\\n     * condition is to first reduce the spender's allowance to 0 and set the\\n     * desired value afterwards:\\n     * https://github.com/ethereum/EIPs/issues/20#issuecomment-263524729\\n     *\\n     * Emits an {Approval} event.\\n     */\\n    function approve(address spender, uint256 value) external returns (bool);\\n\\n    /**\\n     * @dev Moves a `value` amount of tokens from `from` to `to` using the\\n     * allowance mechanism. `value` is then deducted from the caller's\\n     * allowance.\\n     *\\n     * Returns a boolean value indicating whether the operation succeeded.\\n     *\\n     * Emits a {Transfer} event.\\n     */\\n    function transferFrom(address from, address to, uint256 value) external returns (bool);\\n}\\n\",\"keccak256\":\"0xc6a8ff0ea489379b61faa647490411b80102578440ab9d84e9a957cc12164e70\",\"license\":\"MIT\"},\"@openzeppelin/contracts/token/ERC20/extensions/IERC20Permit.sol\":{\"content\":\"// SPDX-License-Identifier: MIT\\n// OpenZeppelin Contracts (last updated v5.0.0) (token/ERC20/extensions/IERC20Permit.sol)\\n\\npragma solidity ^0.8.20;\\n\\n/**\\n * @dev Interface of the ERC20 Permit extension allowing approvals to be made via signatures, as defined in\\n * https://eips.ethereum.org/EIPS/eip-2612[EIP-2612].\\n *\\n * Adds the {permit} method, which can be used to change an account's ERC20 allowance (see {IERC20-allowance}) by\\n * presenting a message signed by the account. By not relying on {IERC20-approve}, the token holder account doesn't\\n * need to send a transaction, and thus is not required to hold Ether at all.\\n *\\n * ==== Security Considerations\\n *\\n * There are two important considerations concerning the use of `permit`. The first is that a valid permit signature\\n * expresses an allowance, and it should not be assumed to convey additional meaning. In particular, it should not be\\n * considered as an intention to spend the allowance in any specific way. The second is that because permits have\\n * built-in replay protection and can be submitted by anyone, they can be frontrun. A protocol that uses permits should\\n * take this into consideration and allow a `permit` call to fail. Combining these two aspects, a pattern that may be\\n * generally recommended is:\\n *\\n * ```solidity\\n * function doThingWithPermit(..., uint256 value, uint256 deadline, uint8 v, bytes32 r, bytes32 s) public {\\n *     try token.permit(msg.sender, address(this), value, deadline, v, r, s) {} catch {}\\n *     doThing(..., value);\\n * }\\n *\\n * function doThing(..., uint256 value) public {\\n *     token.safeTransferFrom(msg.sender, address(this), value);\\n *     ...\\n * }\\n * ```\\n *\\n * Observe that: 1) `msg.sender` is used as the owner, leaving no ambiguity as to the signer intent, and 2) the use of\\n * `try/catch` allows the permit to fail and makes the code tolerant to frontrunning. (See also\\n * {SafeERC20-safeTransferFrom}).\\n *\\n * Additionally, note that smart contract wallets (such as Argent or Safe) are not able to produce permit signatures, so\\n * contracts should have entry points that don't rely on permit.\\n */\\ninterface IERC20Permit {\\n    /**\\n     * @dev Sets `value` as the allowance of `spender` over ``owner``'s tokens,\\n     * given ``owner``'s signed approval.\\n     *\\n     * IMPORTANT: The same issues {IERC20-approve} has related to transaction\\n     * ordering also apply here.\\n     *\\n     * Emits an {Approval} event.\\n     *\\n     * Requirements:\\n     *\\n     * - `spender` cannot be the zero address.\\n     * - `deadline` must be a timestamp in the future.\\n     * - `v`, `r` and `s` must be a valid `secp256k1` signature from `owner`\\n     * over the EIP712-formatted function arguments.\\n     * - the signature must use ``owner``'s current nonce (see {nonces}).\\n     *\\n     * For more information on the signature format, see the\\n     * https://eips.ethereum.org/EIPS/eip-2612#specification[relevant EIP\\n     * section].\\n     *\\n     * CAUTION: See Security Considerations above.\\n     */\\n    function permit(\\n        address owner,\\n        address spender,\\n        uint256 value,\\n        uint256 deadline,\\n        uint8 v,\\n        bytes32 r,\\n        bytes32 s\\n    ) external;\\n\\n    /**\\n     * @dev Returns the current nonce for `owner`. This value must be\\n     * included whenever a signature is generated for {permit}.\\n     *\\n     * Every successful call to {permit} increases ``owner``'s nonce by one. This\\n     * prevents a signature from being used multiple times.\\n     */\\n    function nonces(address owner) external view returns (uint256);\\n\\n    /**\\n     * @dev Returns the domain separator used in the encoding of the signature for {permit}, as defined by {EIP712}.\\n     */\\n    // solhint-disable-next-line func-name-mixedcase\\n    function DOMAIN_SEPARATOR() external view returns (bytes32);\\n}\\n\",\"keccak256\":\"0x6008dabfe393240d73d7dd7688033f72740d570aa422254d29a7dce8568f3aff\",\"license\":\"MIT\"},\"@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol\":{\"content\":\"// SPDX-License-Identifier: MIT\\n// OpenZeppelin Contracts (last updated v5.0.0) (token/ERC20/utils/SafeERC20.sol)\\n\\npragma solidity ^0.8.20;\\n\\nimport {IERC20} from \\\"../IERC20.sol\\\";\\nimport {IERC20Permit} from \\\"../extensions/IERC20Permit.sol\\\";\\nimport {Address} from \\\"../../../utils/Address.sol\\\";\\n\\n/**\\n * @title SafeERC20\\n * @dev Wrappers around ERC20 operations that throw on failure (when the token\\n * contract returns false). Tokens that return no value (and instead revert or\\n * throw on failure) are also supported, non-reverting calls are assumed to be\\n * successful.\\n * To use this library you can add a `using SafeERC20 for IERC20;` statement to your contract,\\n * which allows you to call the safe operations as `token.safeTransfer(...)`, etc.\\n */\\nlibrary SafeERC20 {\\n    using Address for address;\\n\\n    /**\\n     * @dev An operation with an ERC20 token failed.\\n     */\\n    error SafeERC20FailedOperation(address token);\\n\\n    /**\\n     * @dev Indicates a failed `decreaseAllowance` request.\\n     */\\n    error SafeERC20FailedDecreaseAllowance(address spender, uint256 currentAllowance, uint256 requestedDecrease);\\n\\n    /**\\n     * @dev Transfer `value` amount of `token` from the calling contract to `to`. If `token` returns no value,\\n     * non-reverting calls are assumed to be successful.\\n     */\\n    function safeTransfer(IERC20 token, address to, uint256 value) internal {\\n        _callOptionalReturn(token, abi.encodeCall(token.transfer, (to, value)));\\n    }\\n\\n    /**\\n     * @dev Transfer `value` amount of `token` from `from` to `to`, spending the approval given by `from` to the\\n     * calling contract. If `token` returns no value, non-reverting calls are assumed to be successful.\\n     */\\n    function safeTransferFrom(IERC20 token, address from, address to, uint256 value) internal {\\n        _callOptionalReturn(token, abi.encodeCall(token.transferFrom, (from, to, value)));\\n    }\\n\\n    /**\\n     * @dev Increase the calling contract's allowance toward `spender` by `value`. If `token` returns no value,\\n     * non-reverting calls are assumed to be successful.\\n     */\\n    function safeIncreaseAllowance(IERC20 token, address spender, uint256 value) internal {\\n        uint256 oldAllowance = token.allowance(address(this), spender);\\n        forceApprove(token, spender, oldAllowance + value);\\n    }\\n\\n    /**\\n     * @dev Decrease the calling contract's allowance toward `spender` by `requestedDecrease`. If `token` returns no\\n     * value, non-reverting calls are assumed to be successful.\\n     */\\n    function safeDecreaseAllowance(IERC20 token, address spender, uint256 requestedDecrease) internal {\\n        unchecked {\\n            uint256 currentAllowance = token.allowance(address(this), spender);\\n            if (currentAllowance < requestedDecrease) {\\n                revert SafeERC20FailedDecreaseAllowance(spender, currentAllowance, requestedDecrease);\\n            }\\n            forceApprove(token, spender, currentAllowance - requestedDecrease);\\n        }\\n    }\\n\\n    /**\\n     * @dev Set the calling contract's allowance toward `spender` to `value`. If `token` returns no value,\\n     * non-reverting calls are assumed to be successful. Meant to be used with tokens that require the approval\\n     * to be set to zero before setting it to a non-zero value, such as USDT.\\n     */\\n    function forceApprove(IERC20 token, address spender, uint256 value) internal {\\n        bytes memory approvalCall = abi.encodeCall(token.approve, (spender, value));\\n\\n        if (!_callOptionalReturnBool(token, approvalCall)) {\\n            _callOptionalReturn(token, abi.encodeCall(token.approve, (spender, 0)));\\n            _callOptionalReturn(token, approvalCall);\\n        }\\n    }\\n\\n    /**\\n     * @dev Imitates a Solidity high-level call (i.e. a regular function call to a contract), relaxing the requirement\\n     * on the return value: the return value is optional (but if data is returned, it must not be false).\\n     * @param token The token targeted by the call.\\n     * @param data The call data (encoded using abi.encode or one of its variants).\\n     */\\n    function _callOptionalReturn(IERC20 token, bytes memory data) private {\\n        // We need to perform a low level call here, to bypass Solidity's return data size checking mechanism, since\\n        // we're implementing it ourselves. We use {Address-functionCall} to perform this call, which verifies that\\n        // the target address contains contract code and also asserts for success in the low-level call.\\n\\n        bytes memory returndata = address(token).functionCall(data);\\n        if (returndata.length != 0 && !abi.decode(returndata, (bool))) {\\n            revert SafeERC20FailedOperation(address(token));\\n        }\\n    }\\n\\n    /**\\n     * @dev Imitates a Solidity high-level call (i.e. a regular function call to a contract), relaxing the requirement\\n     * on the return value: the return value is optional (but if data is returned, it must not be false).\\n     * @param token The token targeted by the call.\\n     * @param data The call data (encoded using abi.encode or one of its variants).\\n     *\\n     * This is a variant of {_callOptionalReturn} that silents catches all reverts and returns a bool instead.\\n     */\\n    function _callOptionalReturnBool(IERC20 token, bytes memory data) private returns (bool) {\\n        // We need to perform a low level call here, to bypass Solidity's return data size checking mechanism, since\\n        // we're implementing it ourselves. We cannot use {Address-functionCall} here since this should return false\\n        // and not revert is the subcall reverts.\\n\\n        (bool success, bytes memory returndata) = address(token).call(data);\\n        return success && (returndata.length == 0 || abi.decode(returndata, (bool))) && address(token).code.length > 0;\\n    }\\n}\\n\",\"keccak256\":\"0x37bb49513c49c87c4642a891b13b63571bc87013dde806617aa1efb54605f386\",\"license\":\"MIT\"},\"@openzeppelin/contracts/utils/Address.sol\":{\"content\":\"// SPDX-License-Identifier: MIT\\n// OpenZeppelin Contracts (last updated v5.0.0) (utils/Address.sol)\\n\\npragma solidity ^0.8.20;\\n\\n/**\\n * @dev Collection of functions related to the address type\\n */\\nlibrary Address {\\n    /**\\n     * @dev The ETH balance of the account is not enough to perform the operation.\\n     */\\n    error AddressInsufficientBalance(address account);\\n\\n    /**\\n     * @dev There's no code at `target` (it is not a contract).\\n     */\\n    error AddressEmptyCode(address target);\\n\\n    /**\\n     * @dev A call to an address target failed. The target may have reverted.\\n     */\\n    error FailedInnerCall();\\n\\n    /**\\n     * @dev Replacement for Solidity's `transfer`: sends `amount` wei to\\n     * `recipient`, forwarding all available gas and reverting on errors.\\n     *\\n     * https://eips.ethereum.org/EIPS/eip-1884[EIP1884] increases the gas cost\\n     * of certain opcodes, possibly making contracts go over the 2300 gas limit\\n     * imposed by `transfer`, making them unable to receive funds via\\n     * `transfer`. {sendValue} removes this limitation.\\n     *\\n     * https://consensys.net/diligence/blog/2019/09/stop-using-soliditys-transfer-now/[Learn more].\\n     *\\n     * IMPORTANT: because control is transferred to `recipient`, care must be\\n     * taken to not create reentrancy vulnerabilities. Consider using\\n     * {ReentrancyGuard} or the\\n     * https://solidity.readthedocs.io/en/v0.8.20/security-considerations.html#use-the-checks-effects-interactions-pattern[checks-effects-interactions pattern].\\n     */\\n    function sendValue(address payable recipient, uint256 amount) internal {\\n        if (address(this).balance < amount) {\\n            revert AddressInsufficientBalance(address(this));\\n        }\\n\\n        (bool success, ) = recipient.call{value: amount}(\\\"\\\");\\n        if (!success) {\\n            revert FailedInnerCall();\\n        }\\n    }\\n\\n    /**\\n     * @dev Performs a Solidity function call using a low level `call`. A\\n     * plain `call` is an unsafe replacement for a function call: use this\\n     * function instead.\\n     *\\n     * If `target` reverts with a revert reason or custom error, it is bubbled\\n     * up by this function (like regular Solidity function calls). However, if\\n     * the call reverted with no returned reason, this function reverts with a\\n     * {FailedInnerCall} error.\\n     *\\n     * Returns the raw returned data. To convert to the expected return value,\\n     * use https://solidity.readthedocs.io/en/latest/units-and-global-variables.html?highlight=abi.decode#abi-encoding-and-decoding-functions[`abi.decode`].\\n     *\\n     * Requirements:\\n     *\\n     * - `target` must be a contract.\\n     * - calling `target` with `data` must not revert.\\n     */\\n    function functionCall(address target, bytes memory data) internal returns (bytes memory) {\\n        return functionCallWithValue(target, data, 0);\\n    }\\n\\n    /**\\n     * @dev Same as {xref-Address-functionCall-address-bytes-}[`functionCall`],\\n     * but also transferring `value` wei to `target`.\\n     *\\n     * Requirements:\\n     *\\n     * - the calling contract must have an ETH balance of at least `value`.\\n     * - the called Solidity function must be `payable`.\\n     */\\n    function functionCallWithValue(address target, bytes memory data, uint256 value) internal returns (bytes memory) {\\n        if (address(this).balance < value) {\\n            revert AddressInsufficientBalance(address(this));\\n        }\\n        (bool success, bytes memory returndata) = target.call{value: value}(data);\\n        return verifyCallResultFromTarget(target, success, returndata);\\n    }\\n\\n    /**\\n     * @dev Same as {xref-Address-functionCall-address-bytes-}[`functionCall`],\\n     * but performing a static call.\\n     */\\n    function functionStaticCall(address target, bytes memory data) internal view returns (bytes memory) {\\n        (bool success, bytes memory returndata) = target.staticcall(data);\\n        return verifyCallResultFromTarget(target, success, returndata);\\n    }\\n\\n    /**\\n     * @dev Same as {xref-Address-functionCall-address-bytes-}[`functionCall`],\\n     * but performing a delegate call.\\n     */\\n    function functionDelegateCall(address target, bytes memory data) internal returns (bytes memory) {\\n        (bool success, bytes memory returndata) = target.delegatecall(data);\\n        return verifyCallResultFromTarget(target, success, returndata);\\n    }\\n\\n    /**\\n     * @dev Tool to verify that a low level call to smart-contract was successful, and reverts if the target\\n     * was not a contract or bubbling up the revert reason (falling back to {FailedInnerCall}) in case of an\\n     * unsuccessful call.\\n     */\\n    function verifyCallResultFromTarget(\\n        address target,\\n        bool success,\\n        bytes memory returndata\\n    ) internal view returns (bytes memory) {\\n        if (!success) {\\n            _revert(returndata);\\n        } else {\\n            // only check if target is a contract if the call was successful and the return data is empty\\n            // otherwise we already know that it was a contract\\n            if (returndata.length == 0 && target.code.length == 0) {\\n                revert AddressEmptyCode(target);\\n            }\\n            return returndata;\\n        }\\n    }\\n\\n    /**\\n     * @dev Tool to verify that a low level call was successful, and reverts if it wasn't, either by bubbling the\\n     * revert reason or with a default {FailedInnerCall} error.\\n     */\\n    function verifyCallResult(bool success, bytes memory returndata) internal pure returns (bytes memory) {\\n        if (!success) {\\n            _revert(returndata);\\n        } else {\\n            return returndata;\\n        }\\n    }\\n\\n    /**\\n     * @dev Reverts with returndata if present. Otherwise reverts with {FailedInnerCall}.\\n     */\\n    function _revert(bytes memory returndata) private pure {\\n        // Look for revert reason and bubble it up if present\\n        if (returndata.length > 0) {\\n            // The easiest way to bubble the revert reason is using memory via assembly\\n            /// @solidity memory-safe-assembly\\n            assembly {\\n                let returndata_size := mload(returndata)\\n                revert(add(32, returndata), returndata_size)\\n            }\\n        } else {\\n            revert FailedInnerCall();\\n        }\\n    }\\n}\\n\",\"keccak256\":\"0xaf28a975a78550e45f65e559a3ad6a5ad43b9b8a37366999abd1b7084eb70721\",\"license\":\"MIT\"},\"@openzeppelin/contracts/utils/ReentrancyGuard.sol\":{\"content\":\"// SPDX-License-Identifier: MIT\\n// OpenZeppelin Contracts (last updated v5.0.0) (utils/ReentrancyGuard.sol)\\n\\npragma solidity ^0.8.20;\\n\\n/**\\n * @dev Contract module that helps prevent reentrant calls to a function.\\n *\\n * Inheriting from `ReentrancyGuard` will make the {nonReentrant} modifier\\n * available, which can be applied to functions to make sure there are no nested\\n * (reentrant) calls to them.\\n *\\n * Note that because there is a single `nonReentrant` guard, functions marked as\\n * `nonReentrant` may not call one another. This can be worked around by making\\n * those functions `private`, and then adding `external` `nonReentrant` entry\\n * points to them.\\n *\\n * TIP: If you would like to learn more about reentrancy and alternative ways\\n * to protect against it, check out our blog post\\n * https://blog.openzeppelin.com/reentrancy-after-istanbul/[Reentrancy After Istanbul].\\n */\\nabstract contract ReentrancyGuard {\\n    // Booleans are more expensive than uint256 or any type that takes up a full\\n    // word because each write operation emits an extra SLOAD to first read the\\n    // slot's contents, replace the bits taken up by the boolean, and then write\\n    // back. This is the compiler's defense against contract upgrades and\\n    // pointer aliasing, and it cannot be disabled.\\n\\n    // The values being non-zero value makes deployment a bit more expensive,\\n    // but in exchange the refund on every call to nonReentrant will be lower in\\n    // amount. Since refunds are capped to a percentage of the total\\n    // transaction's gas, it is best to keep them low in cases like this one, to\\n    // increase the likelihood of the full refund coming into effect.\\n    uint256 private constant NOT_ENTERED = 1;\\n    uint256 private constant ENTERED = 2;\\n\\n    uint256 private _status;\\n\\n    /**\\n     * @dev Unauthorized reentrant call.\\n     */\\n    error ReentrancyGuardReentrantCall();\\n\\n    constructor() {\\n        _status = NOT_ENTERED;\\n    }\\n\\n    /**\\n     * @dev Prevents a contract from calling itself, directly or indirectly.\\n     * Calling a `nonReentrant` function from another `nonReentrant`\\n     * function is not supported. It is possible to prevent this from happening\\n     * by making the `nonReentrant` function external, and making it call a\\n     * `private` function that does the actual work.\\n     */\\n    modifier nonReentrant() {\\n        _nonReentrantBefore();\\n        _;\\n        _nonReentrantAfter();\\n    }\\n\\n    function _nonReentrantBefore() private {\\n        // On the first call to nonReentrant, _status will be NOT_ENTERED\\n        if (_status == ENTERED) {\\n            revert ReentrancyGuardReentrantCall();\\n        }\\n\\n        // Any calls to nonReentrant after this point will fail\\n        _status = ENTERED;\\n    }\\n\\n    function _nonReentrantAfter() private {\\n        // By storing the original value once again, a refund is triggered (see\\n        // https://eips.ethereum.org/EIPS/eip-2200)\\n        _status = NOT_ENTERED;\\n    }\\n\\n    /**\\n     * @dev Returns true if the reentrancy guard is currently set to \\\"entered\\\", which indicates there is a\\n     * `nonReentrant` function in the call stack.\\n     */\\n    function _reentrancyGuardEntered() internal view returns (bool) {\\n        return _status == ENTERED;\\n    }\\n}\\n\",\"keccak256\":\"0xf980daa263b661ab8ddee7d4fd833c7da7e7995e2c359ff1f17e67e4112f2236\",\"license\":\"MIT\"},\"contracts/YourContract.sol\":{\"content\":\"// SPDX-License-Identifier: MIT\\npragma solidity ^0.8.30;\\n\\nimport \\\"@openzeppelin/contracts/token/ERC20/IERC20.sol\\\";\\nimport \\\"@openzeppelin/contracts/token/ERC20/utils/SafeERC20.sol\\\";\\nimport \\\"@openzeppelin/contracts/utils/ReentrancyGuard.sol\\\";\\n\\ncontract ZUZAIdeaStaking is ReentrancyGuard {\\n    using SafeERC20 for IERC20;\\n\\n    address public constant BURN_ADDRESS = 0x000000000000000000000000000000000000dEaD;\\n    address public constant ADMIN_WALLET = 0x84B95b11b36c52Dd5A14827A55e8c1D94A377F66;\\n\\n    uint256 public constant MIN_TITLE_CHARS = 8;\\n    uint256 public constant MAX_TITLE_CHARS = 120;\\n    uint256 public constant MIN_DESCRIPTION_CHARS = 24;\\n    uint256 public constant MAX_DESCRIPTION_CHARS = 420;\\n    uint256 public constant MIN_LINK_CHARS = 8;\\n    uint256 public constant MAX_LINK_CHARS = 280;\\n\\n    IERC20 public immutable zuzaToken;\\n    uint256 public immutable baseProposalStake;\\n    uint256 public immutable proposalStakeStep;\\n    uint256 public proposalCount;\\n    uint256 public completedCount;\\n\\n    struct Proposal {\\n        uint256 id;\\n        address proposer;\\n        string title;\\n        string description;\\n        uint256 totalStake;\\n        uint256 backerCount;\\n        uint64 createdAt;\\n        bool isCompleted;\\n        uint64 completedAt;\\n        string githubUrl;\\n        string domainUrl;\\n    }\\n\\n    mapping(uint256 => Proposal) private _proposals;\\n    mapping(uint256 => mapping(address => bool)) private _hasBackedProposal;\\n\\n    event ProposalSubmitted(\\n        uint256 indexed proposalId,\\n        address indexed proposer,\\n        uint256 burnAmount,\\n        string title,\\n        string description\\n    );\\n    event ProposalStakeAdded(\\n        uint256 indexed proposalId,\\n        address indexed staker,\\n        uint256 burnAmount,\\n        uint256 newTotalStake,\\n        uint256 backerCount\\n    );\\n    event ProposalCompleted(\\n        uint256 indexed proposalId,\\n        address indexed completedBy,\\n        string githubUrl,\\n        string domainUrl,\\n        uint64 completedAt\\n    );\\n\\n    error InvalidTokenAddress();\\n    error InvalidStakeConfig();\\n    error InvalidProposalId();\\n    error InvalidStakeAmount();\\n    error ProposalAlreadyCompleted();\\n    error UnauthorizedAdmin();\\n    error InvalidTextLength(string field);\\n    error TextCannotBeBlank(string field);\\n\\n    constructor(address tokenAddress, uint256 baseStakeAmount, uint256 stakeStepAmount) {\\n        if (tokenAddress == address(0)) revert InvalidTokenAddress();\\n        if (baseStakeAmount == 0) revert InvalidStakeConfig();\\n\\n        zuzaToken = IERC20(tokenAddress);\\n        baseProposalStake = baseStakeAmount;\\n        proposalStakeStep = stakeStepAmount;\\n    }\\n\\n    function requiredStakeForNextProposal() public view returns (uint256) {\\n        // Submission fee increases per proposal submitted and decreases per proposal completed,\\n        // clamped to never go below the base stake.\\n        uint256 netCount = proposalCount > completedCount ? (proposalCount - completedCount) : 0;\\n        return baseProposalStake + (netCount * proposalStakeStep);\\n    }\\n\\n    function submitProposal(\\n        string calldata title,\\n        string calldata description\\n    ) external nonReentrant returns (uint256 proposalId) {\\n        _validateField(title, MIN_TITLE_CHARS, MAX_TITLE_CHARS, \\\"title\\\");\\n        _validateField(description, MIN_DESCRIPTION_CHARS, MAX_DESCRIPTION_CHARS, \\\"description\\\");\\n\\n        uint256 burnAmount = requiredStakeForNextProposal();\\n        _burnFromSender(burnAmount);\\n\\n        proposalId = ++proposalCount;\\n        _proposals[proposalId] = Proposal({\\n            id: proposalId,\\n            proposer: msg.sender,\\n            title: title,\\n            description: description,\\n            totalStake: burnAmount,\\n            backerCount: 1,\\n            createdAt: uint64(block.timestamp),\\n            isCompleted: false,\\n            completedAt: 0,\\n            githubUrl: \\\"\\\",\\n            domainUrl: \\\"\\\"\\n        });\\n        _hasBackedProposal[proposalId][msg.sender] = true;\\n\\n        emit ProposalSubmitted(proposalId, msg.sender, burnAmount, title, description);\\n    }\\n\\n    function stakeOnProposal(uint256 proposalId, uint256 amount) external nonReentrant {\\n        Proposal storage proposal = _proposals[proposalId];\\n        if (proposal.id == 0) revert InvalidProposalId();\\n        if (amount == 0) revert InvalidStakeAmount();\\n        if (proposal.isCompleted) revert ProposalAlreadyCompleted();\\n\\n        _burnFromSender(amount);\\n        proposal.totalStake += amount;\\n        if (!_hasBackedProposal[proposalId][msg.sender]) {\\n            _hasBackedProposal[proposalId][msg.sender] = true;\\n            proposal.backerCount += 1;\\n        }\\n\\n        emit ProposalStakeAdded(proposalId, msg.sender, amount, proposal.totalStake, proposal.backerCount);\\n    }\\n\\n    function getProposal(uint256 proposalId) external view returns (Proposal memory) {\\n        Proposal memory proposal = _proposals[proposalId];\\n        if (proposal.id == 0) revert InvalidProposalId();\\n        return proposal;\\n    }\\n\\n    function getAllProposals() external view returns (Proposal[] memory proposals) {\\n        proposals = new Proposal[](proposalCount);\\n        for (uint256 i = 0; i < proposalCount; i++) {\\n            proposals[i] = _proposals[i + 1];\\n        }\\n    }\\n\\n    function submitProjectLinks(\\n        uint256 proposalId,\\n        string calldata githubUrl,\\n        string calldata domainUrl\\n    ) external {\\n        if (msg.sender != ADMIN_WALLET) revert UnauthorizedAdmin();\\n\\n        Proposal storage proposal = _proposals[proposalId];\\n        if (proposal.id == 0) revert InvalidProposalId();\\n        if (proposal.isCompleted) revert ProposalAlreadyCompleted();\\n\\n        _validateField(githubUrl, MIN_LINK_CHARS, MAX_LINK_CHARS, \\\"githubUrl\\\");\\n        _validateField(domainUrl, MIN_LINK_CHARS, MAX_LINK_CHARS, \\\"domainUrl\\\");\\n\\n        proposal.isCompleted = true;\\n        proposal.completedAt = uint64(block.timestamp);\\n        proposal.githubUrl = githubUrl;\\n        proposal.domainUrl = domainUrl;\\n        completedCount += 1;\\n\\n        emit ProposalCompleted(proposalId, msg.sender, githubUrl, domainUrl, proposal.completedAt);\\n    }\\n\\n    function _burnFromSender(uint256 amount) internal {\\n        zuzaToken.safeTransferFrom(msg.sender, BURN_ADDRESS, amount);\\n    }\\n\\n    function _validateField(\\n        string calldata value,\\n        uint256 minChars,\\n        uint256 maxChars,\\n        string memory fieldName\\n    ) internal pure {\\n        bytes calldata raw = bytes(value);\\n        if (raw.length < minChars || raw.length > maxChars) revert InvalidTextLength(fieldName);\\n\\n        bool hasVisibleChar = false;\\n        for (uint256 i = 0; i < raw.length; i++) {\\n            bytes1 ch = raw[i];\\n            if (ch != 0x20 && ch != 0x09 && ch != 0x0A && ch != 0x0D) {\\n                hasVisibleChar = true;\\n                break;\\n            }\\n        }\\n        if (!hasVisibleChar) revert TextCannotBeBlank(fieldName);\\n    }\\n}\\n\",\"keccak256\":\"0x37b80e09c9a50adcb9a6dcf99990e6326b39b6d6e1db4d5f2570b302ca184c03\",\"license\":\"MIT\"}},\"version\":1}",
+  "bytecode": "0x60e060405234801561001057600080fd5b50604051611b93380380611b9383398101604081905261002f91610095565b60016000556001600160a01b03831661005b57604051630f58058360e11b815260040160405180910390fd5b8160000361007c5760405163d7fcd17760e01b815260040160405180910390fd5b6001600160a01b0390921660805260a05260c0526100d8565b6000806000606084860312156100aa57600080fd5b83516001600160a01b03811681146100c157600080fd5b602085015160409095015190969495509392505050565b60805160a05160c051611a7761011c6000396000818161021e015261048b01526000818161016301526104b601526000818161025701526110de0152611a776000f3fe608060405234801561001057600080fd5b50600436106101215760003560e01c8063c2cd4a07116100ad578063da35c66411610071578063da35c66414610249578063efdbf06914610252578063f4731f8d14610279578063fccc281314610282578063ff3ac2f71461028b57600080fd5b8063c2cd4a07146101b1578063c7f758a8146101e4578063cceb68f514610204578063d043621b14610219578063d07d48591461024057600080fd5b80638d4456db116100f45780638d4456db1461013b5780638d718dec14610185578063b3c9e0fa1461018d578063b852c49a14610196578063be0dc4b71461019e57600080fd5b806309c29153146101265780632941e9681461013b57806332601b561461015657806340da3ecb1461015e575b600080fd5b6101396101343660046113c9565b61029e565b005b610143600881565b6040519081526020015b60405180910390f35b61014361045f565b6101437f000000000000000000000000000000000000000000000000000000000000000081565b610143607881565b61014360025481565b610143601881565b6101436101ac366004611446565b6104e0565b6101cc7384b95b11b36c52dd5a14827a55e8c1d94a377f6681565b6040516001600160a01b03909116815260200161014d565b6101f76101f23660046114b5565b6107d4565b60405161014d9190611614565b61020c610ad4565b60405161014d9190611627565b6101437f000000000000000000000000000000000000000000000000000000000000000081565b6101436101a481565b61014360015481565b6101cc7f000000000000000000000000000000000000000000000000000000000000000081565b61014361011881565b6101cc61dead81565b61013961029936600461168c565b610e3e565b337384b95b11b36c52dd5a14827a55e8c1d94a377f66146102d257604051630a4229c960e31b815260040160405180910390fd5b6000858152600360205260408120805490910361030257604051630992f7ad60e01b815260040160405180910390fd5b6006810154600160401b900460ff161561032f576040516328f0341960e11b815260040160405180910390fd5b610360858560086101186040518060400160405280600981526020016819da5d1a1d58955c9b60ba1b815250610fa5565b6103918383600861011860405180604001604052806009815260200168191bdb585a5b955c9b60ba1b815250610fa5565b6006810180546001600160401b034216600160481b0270ffffffffffffffffff00000000000000001990911617600160401b179055600781016103d585878361174c565b50600881016103e583858361174c565b506001600260008282546103f99190611821565b90915550506006810154604051339188917ff3ddf7b8b0c90291da17a03b1d7baa455f2f5047fcb6788a10301170ea4f8db39161044f918a918a918a918a91600160481b9091046001600160401b03169061185d565b60405180910390a3505050505050565b60008060025460015411610474576000610484565b60025460015461048491906118a0565b90506104b07f0000000000000000000000000000000000000000000000000000000000000000826118b3565b6104da907f0000000000000000000000000000000000000000000000000000000000000000611821565b91505090565b60006104ea6110a7565b610516858560086078604051806040016040528060058152602001647469746c6560d81b815250610fa5565b610549838360186101a46040518060400160405280600b81526020016a3232b9b1b934b83a34b7b760a91b815250610fa5565b600061055361045f565b905061055e816110d1565b60016000815461056d906118ca565b9190508190559150604051806101600160405280838152602001336001600160a01b0316815260200187878080601f016020809104026020016040519081016040528093929190818152602001838380828437600092019190915250505090825250604080516020601f8801819004810282018101909252868152918101919087908790819084018382808284376000920182905250938552505050602080830185905260016040808501829052426001600160401b031660608601526080850184905260a085018490528051808401825284815260c08601528051808401825284815260e0909501949094528683526003825291839020845181559084015191810180546001600160a01b0319166001600160a01b03909316929092179091559082015160028201906106a190826118e3565b50606082015160038201906106b690826118e3565b506080820151600482015560a0820151600582015560c082015160068201805460e08501516101008601516001600160401b03908116600160481b0270ffffffffffffffff00000000000000000019921515600160401b0268ffffffffffffffffff1990941691909516179190911716919091179055610120820151600782019061074190826118e3565b50610140820151600882019061075790826118e3565b505050600082815260046020908152604080832033808552925291829020805460ff19166001179055905183907f874b71f7ba0ce1cc950f637faa78c3b8bc99f2b8cb4408c915cd4eb83f36a520906107b99085908b908b908b908b906119a1565b60405180910390a3506107cc6001600055565b949350505050565b6107dc61130a565b60008281526003602090815260408083208151610160810183528154815260018201546001600160a01b0316938101939093526002810180549192840191610823906116c4565b80601f016020809104026020016040519081016040528092919081815260200182805461084f906116c4565b801561089c5780601f106108715761010080835404028352916020019161089c565b820191906000526020600020905b81548152906001019060200180831161087f57829003601f168201915b505050505081526020016003820180546108b5906116c4565b80601f01602080910402602001604051908101604052809291908181526020018280546108e1906116c4565b801561092e5780601f106109035761010080835404028352916020019161092e565b820191906000526020600020905b81548152906001019060200180831161091157829003601f168201915b5050509183525050600482015460208201526005820154604082015260068201546001600160401b03808216606084015260ff600160401b83041615156080840152600160481b9091041660a082015260078201805460c090920191610993906116c4565b80601f01602080910402602001604051908101604052809291908181526020018280546109bf906116c4565b8015610a0c5780601f106109e157610100808354040283529160200191610a0c565b820191906000526020600020905b8154815290600101906020018083116109ef57829003601f168201915b50505050508152602001600882018054610a25906116c4565b80601f0160208091040260200160405190810160405280929190818152602001828054610a51906116c4565b8015610a9e5780601f10610a7357610100808354040283529160200191610a9e565b820191906000526020600020905b815481529060010190602001808311610a8157829003601f168201915b50505050508152505090508060000151600003610ace57604051630992f7ad60e01b815260040160405180910390fd5b92915050565b60606001546001600160401b03811115610af057610af06116ae565b604051908082528060200260200182016040528015610b2957816020015b610b1661130a565b815260200190600190039081610b0e5790505b50905060005b600154811015610e3a5760036000610b48836001611821565b815260208082019290925260409081016000208151610160810183528154815260018201546001600160a01b0316938101939093526002810180549192840191610b91906116c4565b80601f0160208091040260200160405190810160405280929190818152602001828054610bbd906116c4565b8015610c0a5780601f10610bdf57610100808354040283529160200191610c0a565b820191906000526020600020905b815481529060010190602001808311610bed57829003601f168201915b50505050508152602001600382018054610c23906116c4565b80601f0160208091040260200160405190810160405280929190818152602001828054610c4f906116c4565b8015610c9c5780601f10610c7157610100808354040283529160200191610c9c565b820191906000526020600020905b815481529060010190602001808311610c7f57829003601f168201915b5050509183525050600482015460208201526005820154604082015260068201546001600160401b03808216606084015260ff600160401b83041615156080840152600160481b9091041660a082015260078201805460c090920191610d01906116c4565b80601f0160208091040260200160405190810160405280929190818152602001828054610d2d906116c4565b8015610d7a5780601f10610d4f57610100808354040283529160200191610d7a565b820191906000526020600020905b815481529060010190602001808311610d5d57829003601f168201915b50505050508152602001600882018054610d93906116c4565b80601f0160208091040260200160405190810160405280929190818152602001828054610dbf906116c4565b8015610e0c5780601f10610de157610100808354040283529160200191610e0c565b820191906000526020600020905b815481529060010190602001808311610def57829003601f168201915b505050505081525050828281518110610e2757610e276119da565b6020908102919091010152600101610b2f565b5090565b610e466110a7565b60008281526003602052604081208054909103610e7657604051630992f7ad60e01b815260040160405180910390fd5b81600003610e9757604051630103be3b60e21b815260040160405180910390fd5b6006810154600160401b900460ff1615610ec4576040516328f0341960e11b815260040160405180910390fd5b610ecd826110d1565b81816004016000828254610ee19190611821565b9091555050600083815260046020908152604080832033845290915290205460ff16610f495760008381526004602090815260408083203384529091528120805460ff1916600190811790915560058301805491929091610f43908490611821565b90915550505b60048101546005820154604080518581526020810193909352820152339084907f818243f3721ab32806129f47a38d057b1e6c35ea96b0bfc32834cf396fafd5de9060600160405180910390a350610fa16001600055565b5050565b848484811080610fb457508381115b15610fdd578260405163497659cd60e11b8152600401610fd491906119f0565b60405180910390fd5b6000805b8281101561107c576000848483818110610ffd57610ffd6119da565b909101356001600160f81b031916915050600160fd1b81148015906110305750600960f81b6001600160f81b0319821614155b801561104a5750600560f91b6001600160f81b0319821614155b80156110645750600d60f81b6001600160f81b0319821614155b1561107357600192505061107c565b50600101610fe1565b508061109d578360405163f78d2f2b60e01b8152600401610fd491906119f0565b5050505050505050565b6002600054036110ca57604051633ee5aeb560e01b815260040160405180910390fd5b6002600055565b6111086001600160a01b037f0000000000000000000000000000000000000000000000000000000000000000163361dead8461110b565b50565b604080516001600160a01b0385811660248301528416604482015260648082018490528251808303909101815260849091019091526020810180516001600160e01b03166323b872dd60e01b17905261116590859061116b565b50505050565b60006111806001600160a01b038416836111d3565b905080516000141580156111a55750808060200190518101906111a39190611a03565b155b156111ce57604051635274afe760e01b81526001600160a01b0384166004820152602401610fd4565b505050565b60606111e1838360006111e8565b9392505050565b60608147101561120d5760405163cd78605960e01b8152306004820152602401610fd4565b600080856001600160a01b031684866040516112299190611a25565b60006040518083038185875af1925050503d8060008114611266576040519150601f19603f3d011682016040523d82523d6000602084013e61126b565b606091505b509150915061127b868383611285565b9695505050505050565b60608261129a57611295826112e1565b6111e1565b81511580156112b157506001600160a01b0384163b155b156112da57604051639996b31560e01b81526001600160a01b0385166004820152602401610fd4565b50806111e1565b8051156112f15780518082602001fd5b604051630a12f52160e11b815260040160405180910390fd5b6040518061016001604052806000815260200160006001600160a01b031681526020016060815260200160608152602001600081526020016000815260200160006001600160401b0316815260200160001515815260200160006001600160401b0316815260200160608152602001606081525090565b60008083601f84011261139357600080fd5b5081356001600160401b038111156113aa57600080fd5b6020830191508360208285010111156113c257600080fd5b9250929050565b6000806000806000606086880312156113e157600080fd5b8535945060208601356001600160401b038111156113fe57600080fd5b61140a88828901611381565b90955093505060408601356001600160401b0381111561142957600080fd5b61143588828901611381565b969995985093965092949392505050565b6000806000806040858703121561145c57600080fd5b84356001600160401b0381111561147257600080fd5b61147e87828801611381565b90955093505060208501356001600160401b0381111561149d57600080fd5b6114a987828801611381565b95989497509550505050565b6000602082840312156114c757600080fd5b5035919050565b60005b838110156114e95781810151838201526020016114d1565b50506000910152565b6000815180845261150a8160208601602086016114ce565b601f01601f19169290920160200192915050565b805182526000602082015161153e60208501826001600160a01b03169052565b506040820151610160604085015261155a6101608501826114f2565b90506060830151848203606086015261157382826114f2565b9150506080830151608085015260a083015160a085015260c08301516115a460c08601826001600160401b03169052565b5060e08301516115b860e086018215159052565b506101008301516115d56101008601826001600160401b03169052565b506101208301518482036101208601526115ef82826114f2565b91505061014083015184820361014086015261160b82826114f2565b95945050505050565b6020815260006111e1602083018461151e565b6000602082016020835280845180835260408501915060408160051b86010192506020860160005b8281101561168057603f1987860301845261166b85835161151e565b9450602093840193919091019060010161164f565b50929695505050505050565b6000806040838503121561169f57600080fd5b50508035926020909101359150565b634e487b7160e01b600052604160045260246000fd5b600181811c908216806116d857607f821691505b6020821081036116f857634e487b7160e01b600052602260045260246000fd5b50919050565b601f8211156111ce57806000526020600020601f840160051c810160208510156117255750805b601f840160051c820191505b818110156117455760008155600101611731565b5050505050565b6001600160401b03831115611763576117636116ae565b6117778361177183546116c4565b836116fe565b6000601f8411600181146117ab57600085156117935750838201355b600019600387901b1c1916600186901b178355611745565b600083815260209020601f19861690835b828110156117dc57868501358255602094850194600190920191016117bc565b50868210156117f95760001960f88860031b161c19848701351681555b505060018560011b0183555050505050565b634e487b7160e01b600052601160045260246000fd5b80820180821115610ace57610ace61180b565b81835281816020850137506000828201602090810191909152601f909101601f19169091010190565b606081526000611871606083018789611834565b8281036020840152611884818688611834565b9150506001600160401b03831660408301529695505050505050565b81810381811115610ace57610ace61180b565b8082028115828204841417610ace57610ace61180b565b6000600182016118dc576118dc61180b565b5060010190565b81516001600160401b038111156118fc576118fc6116ae565b6119108161190a84546116c4565b846116fe565b6020601f821160018114611944576000831561192c5750848201515b600019600385901b1c1916600184901b178455611745565b600084815260208120601f198516915b828110156119745787850151825560209485019460019092019101611954565b50848210156119925786840151600019600387901b60f8161c191681555b50505050600190811b01905550565b8581526060602082015260006119bb606083018688611834565b82810360408401526119ce818587611834565b98975050505050505050565b634e487b7160e01b600052603260045260246000fd5b6020815260006111e160208301846114f2565b600060208284031215611a1557600080fd5b815180151581146111e157600080fd5b60008251611a378184602087016114ce565b919091019291505056fea2646970667358221220bc5654274dd8d1a0c77e3ce536593f234fbeabfcac0af5b28d88acc044290bbe64736f6c634300081e0033",
+  "deployedBytecode": "0x608060405234801561001057600080fd5b50600436106101215760003560e01c8063c2cd4a07116100ad578063da35c66411610071578063da35c66414610249578063efdbf06914610252578063f4731f8d14610279578063fccc281314610282578063ff3ac2f71461028b57600080fd5b8063c2cd4a07146101b1578063c7f758a8146101e4578063cceb68f514610204578063d043621b14610219578063d07d48591461024057600080fd5b80638d4456db116100f45780638d4456db1461013b5780638d718dec14610185578063b3c9e0fa1461018d578063b852c49a14610196578063be0dc4b71461019e57600080fd5b806309c29153146101265780632941e9681461013b57806332601b561461015657806340da3ecb1461015e575b600080fd5b6101396101343660046113c9565b61029e565b005b610143600881565b6040519081526020015b60405180910390f35b61014361045f565b6101437f000000000000000000000000000000000000000000000000000000000000000081565b610143607881565b61014360025481565b610143601881565b6101436101ac366004611446565b6104e0565b6101cc7384b95b11b36c52dd5a14827a55e8c1d94a377f6681565b6040516001600160a01b03909116815260200161014d565b6101f76101f23660046114b5565b6107d4565b60405161014d9190611614565b61020c610ad4565b60405161014d9190611627565b6101437f000000000000000000000000000000000000000000000000000000000000000081565b6101436101a481565b61014360015481565b6101cc7f000000000000000000000000000000000000000000000000000000000000000081565b61014361011881565b6101cc61dead81565b61013961029936600461168c565b610e3e565b337384b95b11b36c52dd5a14827a55e8c1d94a377f66146102d257604051630a4229c960e31b815260040160405180910390fd5b6000858152600360205260408120805490910361030257604051630992f7ad60e01b815260040160405180910390fd5b6006810154600160401b900460ff161561032f576040516328f0341960e11b815260040160405180910390fd5b610360858560086101186040518060400160405280600981526020016819da5d1a1d58955c9b60ba1b815250610fa5565b6103918383600861011860405180604001604052806009815260200168191bdb585a5b955c9b60ba1b815250610fa5565b6006810180546001600160401b034216600160481b0270ffffffffffffffffff00000000000000001990911617600160401b179055600781016103d585878361174c565b50600881016103e583858361174c565b506001600260008282546103f99190611821565b90915550506006810154604051339188917ff3ddf7b8b0c90291da17a03b1d7baa455f2f5047fcb6788a10301170ea4f8db39161044f918a918a918a918a91600160481b9091046001600160401b03169061185d565b60405180910390a3505050505050565b60008060025460015411610474576000610484565b60025460015461048491906118a0565b90506104b07f0000000000000000000000000000000000000000000000000000000000000000826118b3565b6104da907f0000000000000000000000000000000000000000000000000000000000000000611821565b91505090565b60006104ea6110a7565b610516858560086078604051806040016040528060058152602001647469746c6560d81b815250610fa5565b610549838360186101a46040518060400160405280600b81526020016a3232b9b1b934b83a34b7b760a91b815250610fa5565b600061055361045f565b905061055e816110d1565b60016000815461056d906118ca565b9190508190559150604051806101600160405280838152602001336001600160a01b0316815260200187878080601f016020809104026020016040519081016040528093929190818152602001838380828437600092019190915250505090825250604080516020601f8801819004810282018101909252868152918101919087908790819084018382808284376000920182905250938552505050602080830185905260016040808501829052426001600160401b031660608601526080850184905260a085018490528051808401825284815260c08601528051808401825284815260e0909501949094528683526003825291839020845181559084015191810180546001600160a01b0319166001600160a01b03909316929092179091559082015160028201906106a190826118e3565b50606082015160038201906106b690826118e3565b506080820151600482015560a0820151600582015560c082015160068201805460e08501516101008601516001600160401b03908116600160481b0270ffffffffffffffff00000000000000000019921515600160401b0268ffffffffffffffffff1990941691909516179190911716919091179055610120820151600782019061074190826118e3565b50610140820151600882019061075790826118e3565b505050600082815260046020908152604080832033808552925291829020805460ff19166001179055905183907f874b71f7ba0ce1cc950f637faa78c3b8bc99f2b8cb4408c915cd4eb83f36a520906107b99085908b908b908b908b906119a1565b60405180910390a3506107cc6001600055565b949350505050565b6107dc61130a565b60008281526003602090815260408083208151610160810183528154815260018201546001600160a01b0316938101939093526002810180549192840191610823906116c4565b80601f016020809104026020016040519081016040528092919081815260200182805461084f906116c4565b801561089c5780601f106108715761010080835404028352916020019161089c565b820191906000526020600020905b81548152906001019060200180831161087f57829003601f168201915b505050505081526020016003820180546108b5906116c4565b80601f01602080910402602001604051908101604052809291908181526020018280546108e1906116c4565b801561092e5780601f106109035761010080835404028352916020019161092e565b820191906000526020600020905b81548152906001019060200180831161091157829003601f168201915b5050509183525050600482015460208201526005820154604082015260068201546001600160401b03808216606084015260ff600160401b83041615156080840152600160481b9091041660a082015260078201805460c090920191610993906116c4565b80601f01602080910402602001604051908101604052809291908181526020018280546109bf906116c4565b8015610a0c5780601f106109e157610100808354040283529160200191610a0c565b820191906000526020600020905b8154815290600101906020018083116109ef57829003601f168201915b50505050508152602001600882018054610a25906116c4565b80601f0160208091040260200160405190810160405280929190818152602001828054610a51906116c4565b8015610a9e5780601f10610a7357610100808354040283529160200191610a9e565b820191906000526020600020905b815481529060010190602001808311610a8157829003601f168201915b50505050508152505090508060000151600003610ace57604051630992f7ad60e01b815260040160405180910390fd5b92915050565b60606001546001600160401b03811115610af057610af06116ae565b604051908082528060200260200182016040528015610b2957816020015b610b1661130a565b815260200190600190039081610b0e5790505b50905060005b600154811015610e3a5760036000610b48836001611821565b815260208082019290925260409081016000208151610160810183528154815260018201546001600160a01b0316938101939093526002810180549192840191610b91906116c4565b80601f0160208091040260200160405190810160405280929190818152602001828054610bbd906116c4565b8015610c0a5780601f10610bdf57610100808354040283529160200191610c0a565b820191906000526020600020905b815481529060010190602001808311610bed57829003601f168201915b50505050508152602001600382018054610c23906116c4565b80601f0160208091040260200160405190810160405280929190818152602001828054610c4f906116c4565b8015610c9c5780601f10610c7157610100808354040283529160200191610c9c565b820191906000526020600020905b815481529060010190602001808311610c7f57829003601f168201915b5050509183525050600482015460208201526005820154604082015260068201546001600160401b03808216606084015260ff600160401b83041615156080840152600160481b9091041660a082015260078201805460c090920191610d01906116c4565b80601f0160208091040260200160405190810160405280929190818152602001828054610d2d906116c4565b8015610d7a5780601f10610d4f57610100808354040283529160200191610d7a565b820191906000526020600020905b815481529060010190602001808311610d5d57829003601f168201915b50505050508152602001600882018054610d93906116c4565b80601f0160208091040260200160405190810160405280929190818152602001828054610dbf906116c4565b8015610e0c5780601f10610de157610100808354040283529160200191610e0c565b820191906000526020600020905b815481529060010190602001808311610def57829003601f168201915b505050505081525050828281518110610e2757610e276119da565b6020908102919091010152600101610b2f565b5090565b610e466110a7565b60008281526003602052604081208054909103610e7657604051630992f7ad60e01b815260040160405180910390fd5b81600003610e9757604051630103be3b60e21b815260040160405180910390fd5b6006810154600160401b900460ff1615610ec4576040516328f0341960e11b815260040160405180910390fd5b610ecd826110d1565b81816004016000828254610ee19190611821565b9091555050600083815260046020908152604080832033845290915290205460ff16610f495760008381526004602090815260408083203384529091528120805460ff1916600190811790915560058301805491929091610f43908490611821565b90915550505b60048101546005820154604080518581526020810193909352820152339084907f818243f3721ab32806129f47a38d057b1e6c35ea96b0bfc32834cf396fafd5de9060600160405180910390a350610fa16001600055565b5050565b848484811080610fb457508381115b15610fdd578260405163497659cd60e11b8152600401610fd491906119f0565b60405180910390fd5b6000805b8281101561107c576000848483818110610ffd57610ffd6119da565b909101356001600160f81b031916915050600160fd1b81148015906110305750600960f81b6001600160f81b0319821614155b801561104a5750600560f91b6001600160f81b0319821614155b80156110645750600d60f81b6001600160f81b0319821614155b1561107357600192505061107c565b50600101610fe1565b508061109d578360405163f78d2f2b60e01b8152600401610fd491906119f0565b5050505050505050565b6002600054036110ca57604051633ee5aeb560e01b815260040160405180910390fd5b6002600055565b6111086001600160a01b037f0000000000000000000000000000000000000000000000000000000000000000163361dead8461110b565b50565b604080516001600160a01b0385811660248301528416604482015260648082018490528251808303909101815260849091019091526020810180516001600160e01b03166323b872dd60e01b17905261116590859061116b565b50505050565b60006111806001600160a01b038416836111d3565b905080516000141580156111a55750808060200190518101906111a39190611a03565b155b156111ce57604051635274afe760e01b81526001600160a01b0384166004820152602401610fd4565b505050565b60606111e1838360006111e8565b9392505050565b60608147101561120d5760405163cd78605960e01b8152306004820152602401610fd4565b600080856001600160a01b031684866040516112299190611a25565b60006040518083038185875af1925050503d8060008114611266576040519150601f19603f3d011682016040523d82523d6000602084013e61126b565b606091505b509150915061127b868383611285565b9695505050505050565b60608261129a57611295826112e1565b6111e1565b81511580156112b157506001600160a01b0384163b155b156112da57604051639996b31560e01b81526001600160a01b0385166004820152602401610fd4565b50806111e1565b8051156112f15780518082602001fd5b604051630a12f52160e11b815260040160405180910390fd5b6040518061016001604052806000815260200160006001600160a01b031681526020016060815260200160608152602001600081526020016000815260200160006001600160401b0316815260200160001515815260200160006001600160401b0316815260200160608152602001606081525090565b60008083601f84011261139357600080fd5b5081356001600160401b038111156113aa57600080fd5b6020830191508360208285010111156113c257600080fd5b9250929050565b6000806000806000606086880312156113e157600080fd5b8535945060208601356001600160401b038111156113fe57600080fd5b61140a88828901611381565b90955093505060408601356001600160401b0381111561142957600080fd5b61143588828901611381565b969995985093965092949392505050565b6000806000806040858703121561145c57600080fd5b84356001600160401b0381111561147257600080fd5b61147e87828801611381565b90955093505060208501356001600160401b0381111561149d57600080fd5b6114a987828801611381565b95989497509550505050565b6000602082840312156114c757600080fd5b5035919050565b60005b838110156114e95781810151838201526020016114d1565b50506000910152565b6000815180845261150a8160208601602086016114ce565b601f01601f19169290920160200192915050565b805182526000602082015161153e60208501826001600160a01b03169052565b506040820151610160604085015261155a6101608501826114f2565b90506060830151848203606086015261157382826114f2565b9150506080830151608085015260a083015160a085015260c08301516115a460c08601826001600160401b03169052565b5060e08301516115b860e086018215159052565b506101008301516115d56101008601826001600160401b03169052565b506101208301518482036101208601526115ef82826114f2565b91505061014083015184820361014086015261160b82826114f2565b95945050505050565b6020815260006111e1602083018461151e565b6000602082016020835280845180835260408501915060408160051b86010192506020860160005b8281101561168057603f1987860301845261166b85835161151e565b9450602093840193919091019060010161164f565b50929695505050505050565b6000806040838503121561169f57600080fd5b50508035926020909101359150565b634e487b7160e01b600052604160045260246000fd5b600181811c908216806116d857607f821691505b6020821081036116f857634e487b7160e01b600052602260045260246000fd5b50919050565b601f8211156111ce57806000526020600020601f840160051c810160208510156117255750805b601f840160051c820191505b818110156117455760008155600101611731565b5050505050565b6001600160401b03831115611763576117636116ae565b6117778361177183546116c4565b836116fe565b6000601f8411600181146117ab57600085156117935750838201355b600019600387901b1c1916600186901b178355611745565b600083815260209020601f19861690835b828110156117dc57868501358255602094850194600190920191016117bc565b50868210156117f95760001960f88860031b161c19848701351681555b505060018560011b0183555050505050565b634e487b7160e01b600052601160045260246000fd5b80820180821115610ace57610ace61180b565b81835281816020850137506000828201602090810191909152601f909101601f19169091010190565b606081526000611871606083018789611834565b8281036020840152611884818688611834565b9150506001600160401b03831660408301529695505050505050565b81810381811115610ace57610ace61180b565b8082028115828204841417610ace57610ace61180b565b6000600182016118dc576118dc61180b565b5060010190565b81516001600160401b038111156118fc576118fc6116ae565b6119108161190a84546116c4565b846116fe565b6020601f821160018114611944576000831561192c5750848201515b600019600385901b1c1916600184901b178455611745565b600084815260208120601f198516915b828110156119745787850151825560209485019460019092019101611954565b50848210156119925786840151600019600387901b60f8161c191681555b50505050600190811b01905550565b8581526060602082015260006119bb606083018688611834565b82810360408401526119ce818587611834565b98975050505050505050565b634e487b7160e01b600052603260045260246000fd5b6020815260006111e160208301846114f2565b600060208284031215611a1557600080fd5b815180151581146111e157600080fd5b60008251611a378184602087016114ce565b919091019291505056fea2646970667358221220bc5654274dd8d1a0c77e3ce536593f234fbeabfcac0af5b28d88acc044290bbe64736f6c634300081e0033",
+  "devdoc": {
+    "errors": {
+      "AddressEmptyCode(address)": [
+        {
+          "details": "There's no code at `target` (it is not a contract)."
+        }
+      ],
+      "AddressInsufficientBalance(address)": [
+        {
+          "details": "The ETH balance of the account is not enough to perform the operation."
+        }
+      ],
+      "FailedInnerCall()": [
+        {
+          "details": "A call to an address target failed. The target may have reverted."
+        }
+      ],
+      "ReentrancyGuardReentrantCall()": [
+        {
+          "details": "Unauthorized reentrant call."
+        }
+      ],
+      "SafeERC20FailedOperation(address)": [
+        {
+          "details": "An operation with an ERC20 token failed."
+        }
+      ]
+    },
+    "kind": "dev",
+    "methods": {},
+    "version": 1
+  },
+  "userdoc": {
+    "kind": "user",
+    "methods": {},
+    "version": 1
+  },
+  "storageLayout": {
+    "storage": [
+      {
+        "astId": 1375,
+        "contract": "contracts/YourContract.sol:ZUZAIdeaStaking",
+        "label": "_status",
+        "offset": 0,
+        "slot": "0",
+        "type": "t_uint256"
+      },
+      {
+        "astId": 1504,
+        "contract": "contracts/YourContract.sol:ZUZAIdeaStaking",
+        "label": "proposalCount",
+        "offset": 0,
+        "slot": "1",
+        "type": "t_uint256"
+      },
+      {
+        "astId": 1506,
+        "contract": "contracts/YourContract.sol:ZUZAIdeaStaking",
+        "label": "completedCount",
+        "offset": 0,
+        "slot": "2",
+        "type": "t_uint256"
+      },
+      {
+        "astId": 1534,
+        "contract": "contracts/YourContract.sol:ZUZAIdeaStaking",
+        "label": "_proposals",
+        "offset": 0,
+        "slot": "3",
+        "type": "t_mapping(t_uint256,t_struct(Proposal)1529_storage)"
+      },
+      {
+        "astId": 1540,
+        "contract": "contracts/YourContract.sol:ZUZAIdeaStaking",
+        "label": "_hasBackedProposal",
+        "offset": 0,
+        "slot": "4",
+        "type": "t_mapping(t_uint256,t_mapping(t_address,t_bool))"
+      }
+    ],
+    "types": {
+      "t_address": {
+        "encoding": "inplace",
+        "label": "address",
+        "numberOfBytes": "20"
+      },
+      "t_bool": {
+        "encoding": "inplace",
+        "label": "bool",
+        "numberOfBytes": "1"
+      },
+      "t_mapping(t_address,t_bool)": {
+        "encoding": "mapping",
+        "key": "t_address",
+        "label": "mapping(address => bool)",
+        "numberOfBytes": "32",
+        "value": "t_bool"
+      },
+      "t_mapping(t_uint256,t_mapping(t_address,t_bool))": {
+        "encoding": "mapping",
+        "key": "t_uint256",
+        "label": "mapping(uint256 => mapping(address => bool))",
+        "numberOfBytes": "32",
+        "value": "t_mapping(t_address,t_bool)"
+      },
+      "t_mapping(t_uint256,t_struct(Proposal)1529_storage)": {
+        "encoding": "mapping",
+        "key": "t_uint256",
+        "label": "mapping(uint256 => struct ZUZAIdeaStaking.Proposal)",
+        "numberOfBytes": "32",
+        "value": "t_struct(Proposal)1529_storage"
+      },
+      "t_string_storage": {
+        "encoding": "bytes",
+        "label": "string",
+        "numberOfBytes": "32"
+      },
+      "t_struct(Proposal)1529_storage": {
+        "encoding": "inplace",
+        "label": "struct ZUZAIdeaStaking.Proposal",
+        "members": [
+          {
+            "astId": 1508,
+            "contract": "contracts/YourContract.sol:ZUZAIdeaStaking",
+            "label": "id",
+            "offset": 0,
+            "slot": "0",
+            "type": "t_uint256"
+          },
+          {
+            "astId": 1510,
+            "contract": "contracts/YourContract.sol:ZUZAIdeaStaking",
+            "label": "proposer",
+            "offset": 0,
+            "slot": "1",
+            "type": "t_address"
+          },
+          {
+            "astId": 1512,
+            "contract": "contracts/YourContract.sol:ZUZAIdeaStaking",
+            "label": "title",
+            "offset": 0,
+            "slot": "2",
+            "type": "t_string_storage"
+          },
+          {
+            "astId": 1514,
+            "contract": "contracts/YourContract.sol:ZUZAIdeaStaking",
+            "label": "description",
+            "offset": 0,
+            "slot": "3",
+            "type": "t_string_storage"
+          },
+          {
+            "astId": 1516,
+            "contract": "contracts/YourContract.sol:ZUZAIdeaStaking",
+            "label": "totalStake",
+            "offset": 0,
+            "slot": "4",
+            "type": "t_uint256"
+          },
+          {
+            "astId": 1518,
+            "contract": "contracts/YourContract.sol:ZUZAIdeaStaking",
+            "label": "backerCount",
+            "offset": 0,
+            "slot": "5",
+            "type": "t_uint256"
+          },
+          {
+            "astId": 1520,
+            "contract": "contracts/YourContract.sol:ZUZAIdeaStaking",
+            "label": "createdAt",
+            "offset": 0,
+            "slot": "6",
+            "type": "t_uint64"
+          },
+          {
+            "astId": 1522,
+            "contract": "contracts/YourContract.sol:ZUZAIdeaStaking",
+            "label": "isCompleted",
+            "offset": 8,
+            "slot": "6",
+            "type": "t_bool"
+          },
+          {
+            "astId": 1524,
+            "contract": "contracts/YourContract.sol:ZUZAIdeaStaking",
+            "label": "completedAt",
+            "offset": 9,
+            "slot": "6",
+            "type": "t_uint64"
+          },
+          {
+            "astId": 1526,
+            "contract": "contracts/YourContract.sol:ZUZAIdeaStaking",
+            "label": "githubUrl",
+            "offset": 0,
+            "slot": "7",
+            "type": "t_string_storage"
+          },
+          {
+            "astId": 1528,
+            "contract": "contracts/YourContract.sol:ZUZAIdeaStaking",
+            "label": "domainUrl",
+            "offset": 0,
+            "slot": "8",
+            "type": "t_string_storage"
+          }
+        ],
+        "numberOfBytes": "288"
+      },
+      "t_uint256": {
+        "encoding": "inplace",
+        "label": "uint256",
+        "numberOfBytes": "32"
+      },
+      "t_uint64": {
+        "encoding": "inplace",
+        "label": "uint64",
+        "numberOfBytes": "8"
+      }
+    }
+  }
+}

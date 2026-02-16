@@ -354,8 +354,9 @@ export const getParsedErrorWithAllAbis = (error: any, chainId: AllowedChainIds):
     }
 
     try {
-      // Get all deployed contracts for the current chain
-      const chainContracts = deployedContractsData[chainId as keyof typeof deployedContractsData];
+      // Use the merged contracts list (local deployments + externalContracts.ts),
+      // since the revert may originate from an external token/proxy contract.
+      const chainContracts = contractsData[chainId as keyof typeof contractsData];
 
       if (!chainContracts) {
         return originalParsedError;

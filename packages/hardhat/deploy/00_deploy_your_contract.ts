@@ -44,10 +44,19 @@ const deployYourContract: DeployFunction = async function (hre: HardhatRuntimeEn
     autoMine: true,
   });
 
-  const stakingContract = await hre.ethers.getContract<Contract>("ZUZAIdeaStaking", deployer);
+  // Use the deployed address directly to avoid any mismatch between deployments registry and RPC reads.
+  const stakingContract = await hre.ethers.getContractAt(
+    "ZUZAIdeaStaking",
+    deployed.address,
+    await hre.ethers.getSigner(deployer),
+  );
   log(`ZUZAIdeaStaking deployed at ${deployed.address}`);
   log(`ZUZA token configured: ${zuzaTokenAddress}`);
-  log(`Next proposal stake: ${await stakingContract.getFunction("requiredStakeForNextProposal").staticCall()}`);
+  try {
+    log(`Next proposal stake: ${await stakingContract.requiredStakeForNextProposal()}`);
+  } catch (e) {
+    log(`Next proposal stake: <unavailable> (RPC read failed)`);
+  }
 };
 
 export default deployYourContract;
